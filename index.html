@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flourish Dominic  – AI Videos</title>
+<link rel="icon" href="favicon.png">
+<meta name="claude:search" content="A modern portfolio site for an AI video creator with a bold hero, a featured video, category filters, search and a video grid. Hot pink and black glam styling with bubbly rounded type, polka dots, sticker-style outlines, sparkles and spaces for the creator’s own characters. Visitors browse and filter videos, play them in a pop-up player and find the creator’s social links and email. Separate About me and Awards pages share the bio and wins.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff4f9;--panel:#ffffffcc;--text:#16000c;--muted:#9a3f6c;--pink:#ff1f8e;--hot:#ff4fae;--soft:#ffc2e0;--line:#ffd3e8;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--panel:#14060dcc;--text:#fff;--muted:#f4a6cc;--line:#ffffff14;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--panel:#14060dcc;--text:#fff;--muted:#f4a6cc;--line:#ffffff14;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Fredoka,"DM Sans",system-ui,sans-serif;overflow-x:hidden;background-image:radial-gradient(var(--line) 1.6px,transparent 1.6px);background-size:22px 22px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel);backdrop-filter:blur(16px)}
+.glow{position:fixed;width:60vw;height:60vw;border-radius:50%;background:radial-gradient(circle,#ff1f8e55,transparent 65%);top:-20vw;right:-15vw;pointer-events:none;z-index:-1}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;gap:20px;padding:14px clamp(16px,4vw,48px);background:var(--panel);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.logo{font:1.5rem Pacifico,cursive;color:var(--text);text-decoration:none}
+.logo b{color:var(--pink)}
+#q{margin-left:auto;width:min(340px,45vw);padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--text);font:inherit}
+#q:focus{outline:2px solid var(--pink);border-color:transparent}
+main{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px) 64px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;min-height:68vh;padding:40px 0}
+.hero h1{font:700 clamp(2.6rem,7.5vw,6rem)/.95 Fredoka,sans-serif;margin:0 0 22px;color:var(--pink);text-shadow:4px 4px 0 var(--text)}
+.hero p{font-size:1.15rem;color:var(--muted);max-width:44ch;margin:0 0 28px;line-height:1.55}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{border:3px solid var(--text);border-radius:999px;padding:14px 26px;font:600 1.05rem Fredoka,sans-serif;cursor:pointer;text-decoration:none;box-shadow:4px 4px 0 var(--text);transition:transform .15s,box-shadow .15s}.btn:hover{transform:translate(-2px,-2px) rotate(-2deg);box-shadow:6px 6px 0 var(--text)}
+.btn.p{background:var(--pink);color:#fff}
+.btn.g{background:var(--bg);color:var(--text)}
+.char{position:relative;aspect-ratio:4/5;border-radius:200px 200px 40px 40px;border:4px solid var(--text);box-shadow:10px 10px 0 var(--pink);transform:rotate(2deg);background:linear-gradient(170deg,#ff4fae,#7a0040 75%,#000);display:grid;place-items:end center;overflow:hidden}
+.char img{width:100%;height:100%;object-fit:cover}
+.char .ph{color:#fff;opacity:.75;padding:28px;text-align:center;font-weight:500}
+.feat{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;align-items:center;padding:28px;border-radius:32px;background:var(--panel);border:3px solid var(--text);box-shadow:8px 8px 0 var(--pink);margin-bottom:64px}
+.th{position:relative;aspect-ratio:16/9;border-radius:24px;border:3px solid var(--text);overflow:hidden;display:grid;place-items:center;transition:transform .2s}
+.th i{width:58px;height:58px;border-radius:50%;background:#ffffffe6;color:var(--pink);display:grid;place-items:center;font-style:normal;transition:transform .2s}
+.th em{position:absolute;right:10px;bottom:10px;background:#000b;color:#fff;font-style:normal;font-size:.78rem;padding:3px 7px;border-radius:6px}
+.feat small,.card p{color:var(--muted)}
+.feat h2{font:700 clamp(1.4rem,3vw,2.2rem)/1.1 Fredoka,sans-serif;margin:12px 0}
+.row{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.row h2{font:2.1rem Pacifico,cursive;margin:0;color:var(--pink)}
+.chips{display:flex;gap:8px;overflow-x:auto}
+.chips button{flex:none;border:2px solid var(--text);border-radius:999px;padding:8px 16px;background:var(--bg);color:var(--text);font:600 .95rem Fredoka,sans-serif;transition:transform .15s;cursor:pointer}
+.chips button.on{background:var(--pink);color:#fff;transform:rotate(-3deg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:32px 20px}
+.card{color:inherit;text-decoration:none}
+.card:hover .th{transform:rotate(-1.5deg) scale(1.02)}.card:hover .th i{transform:scale(1.15) rotate(-8deg)}
+.card h3{margin:12px 0 4px;font-size:1.02rem;font-weight:700;line-height:1.35}
+.card p{margin:0;font-size:.88rem}
+.empty{color:var(--muted)}
+footer{text-align:center;padding:40px 16px;color:var(--muted);border-top:1px solid var(--line)}
+footer a{color:var(--pink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--soft);outline-offset:3px}
+.cw{position:relative}.st{position:absolute;z-index:2;top:10%;left:-6%;background:var(--soft);color:#16000c;border:3px solid var(--text);padding:8px 14px;border-radius:999px;font-weight:600;transform:rotate(-8deg)}.sp{position:absolute;z-index:2;color:var(--pink);font-size:2.2rem;animation:tw 2.4s ease-in-out infinite}.sp.a{top:-4%;right:4%}.sp.b{bottom:12%;left:-8%;font-size:1.5rem;animation-delay:.8s}.sp.c{bottom:-3%;right:-4%;font-size:1.8rem;animation-delay:1.5s}@keyframes tw{50%{transform:scale(.6) rotate(45deg);opacity:.5}}.tag{display:inline-block;background:var(--soft);color:#16000c;border:2px solid var(--text);border-radius:999px;padding:4px 12px;font-weight:600;transform:rotate(-3deg)}
+.nb{padding:8px 18px;font-size:.95rem}.modal{position:fixed;inset:0;z-index:20;background:#000c;display:none;place-items:center;padding:20px}.modal.on{display:grid}.mbox{max-height:92vh;overflow-y:auto;width:min(900px,100%);background:var(--bg);border:3px solid var(--text);border-radius:28px;box-shadow:8px 8px 0 var(--pink);padding:16px}.mbox video,.soon{width:100%;aspect-ratio:16/9;border-radius:18px;background:#000;display:grid;place-items:center;color:#fff;text-align:center}.mtop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 4px 12px}.mtop h3{margin:0;font-size:1.2rem}.x{border:2px solid var(--text);background:var(--pink);color:#fff;border-radius:50%;width:40px;height:40px;font-size:1.1rem;cursor:pointer;flex:none}.soc{text-align:center;padding:80px 0 16px}.soc h2{font:2.4rem Pacifico,cursive;color:var(--pink);margin:0 0 10px}.soc p{color:var(--muted);margin:0 0 28px}.links{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}.links a{padding:12px 22px;border:3px solid var(--text);border-radius:999px;background:var(--bg);color:var(--text);text-decoration:none;font-weight:600;box-shadow:4px 4px 0 var(--pink);transition:transform .15s}.links a:hover{transform:translate(-2px,-2px) rotate(-3deg)}.links a.mail{background:var(--pink);color:#fff;box-shadow:4px 4px 0 var(--text)}
+.nl{display:flex;gap:4px}.nl a{color:var(--text);text-decoration:none;font-weight:600;padding:8px 14px;border-radius:999px}.nl a.on{background:var(--soft);color:#16000c}nav{flex-wrap:wrap}.pg{padding:56px 0 0}.pt{font:700 clamp(2.2rem,6vw,4rem)/1 Fredoka,sans-serif;color:var(--pink);text-shadow:3px 3px 0 var(--text);margin:0 0 18px}.lead{font-size:1.2rem;color:var(--muted);max-width:52ch;line-height:1.55}.pg p{line-height:1.6;max-width:60ch}.ab{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:start}.st2{font:1.8rem Pacifico,cursive;color:var(--pink);margin:28px 0 12px}.pills{display:flex;flex-wrap:wrap;gap:10px}.pills span{border:2px solid var(--text);border-radius:999px;padding:8px 16px;font-weight:600;background:var(--bg)}.pills span:nth-child(odd){transform:rotate(-2deg);background:var(--soft);color:#16000c}.aw{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:28px 24px;margin-top:36px}.awc{position:relative;border:3px solid var(--text);border-radius:28px;padding:28px 24px;background:var(--panel);box-shadow:6px 6px 0 var(--pink)}.awc .ic{font-size:2.6rem}.awc h3{margin:12px 0 6px;font-size:1.25rem}.awc p{margin:0;color:var(--muted)}.awc .yr{position:absolute;top:-14px;right:18px;background:var(--pink);color:#fff;border:2px solid var(--text);border-radius:999px;padding:4px 12px;font-weight:700;transform:rotate(4deg)}
+@media (max-width:600px){#q{order:3;width:100%;margin:0}.nl a{padding:6px 10px}}
+@media (max-width:820px){.ab{grid-template-columns:1fr}.hero,.feat{grid-template-columns:1fr}.hero{min-height:auto}.cw{max-width:340px;justify-self:center;width:100%}.st{left:-2%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<nav><a class="logo" href="#">Flourish<b>Dominic</b></a><div class="nl"><a href="#">Home</a><a href="#about">About me</a><a href="#awards">Awards</a></div><input id="q" type="search" placeholder="Search videos" aria-label="Search videos"><a class="btn p nb" href="#contact">Contact</a></nav>
+<main>
+<div data-view="home">
+<section class="hero">
+<div>
+<h1>AI videos with main-character energy.</h1>
+<p>I create music videos, short films and ads with AI, styled to stop the scroll.</p>
+<div class="cta"><a class="btn p" href="#videos">Watch my work</a><a class="btn g" href="mailto:angelflomira@gmail.com">Work with me</a></div>
+</div>
+<div class="cw"><span class="st">New video every week</span><span class="sp a">✦</span><span class="sp b">✦</span><span class="sp c">✦</span><div class="char"><img src="character.png" alt="My character"></div></div>
+</section>
+<section class="feat">
+<a class="th" href="#" data-i="0" style="background:linear-gradient(135deg,#ff1f8e,#2a0016)" aria-label="Play featured video"><i>▶</i><em>2:41</em></a>
+<div><small class="tag">⭐ Featured</small><h2>Pink city at midnight</h2><p>A neon music video made entirely with AI, from first frame to final cut.</p></div>
+</section>
+<section id="videos">
+<div class="row"><h2>Videos</h2><div class="chips" id="chips"></div></div>
+<div class="grid" id="grid"></div>
+</section>
+</div>
+<section data-view="about" class="pg" hidden>
+<div class="ab">
+<div class="cw"><span class="sp a">✦</span><span class="sp c">✦</span><div class="char"><img src="character.png" alt="My character"></div></div>
+<div>
+<h1 class="pt">Hi, I’m Flourish Dominic </h1>
+<p class="lead">I’m an AI video creator turning ideas into dreamy, pink-soaked music videos, short films and ads.</p>
+<p>About Flourish Dominic
+
+I'm Flourish Dominic, an AI video creator, filmmaker, and digital creative passionate about transforming imagination into compelling visual experiences.
+
+
+
+My journey into AI video creation started with curiosity about how artificial intelligence could change the way stories are told. I became fascinated by the ability to turn simple ideas into moving scenes, bring fictional characters to life, and create visuals that once required entire film production teams. 
+
+
+What started as an exploration of AI tools gradually grew into a serious creative pursuit.
+
+Today, I enjoy experimenting with AI video generation, cinematic storytelling, creative direction, and visual production. I'm particularly drawn to creating short films, animated stories, dramatic action sequences, fantasy concepts, character-driven narratives, and visually striking advertisements.
+
+
+
+I love the process of building a scene from scratch: developing the concept, shaping the story, directing character performances, designing camera movements, controlling emotions and expressions, and bringing everything together through sound and editing. For me, AI video creation goes beyond generating beautiful images. It's about making every scene feel intentional, expressive, and alive.
+
+I'm constantly exploring emerging AI technologies and experimenting with different creative workflows to push what is possible with AI filmmaking. 
+
+
+I enjoy testing tools, studying their capabilities, refining prompts, and finding new ways to achieve more realistic movement, stronger storytelling, and cinematic results.
+
+My creative philosophy is simple: Technology provides the tools, but imagination gives them direction.
+
+
+I'm excited about the future of AI filmmaking and committed to growing as a creator, storyteller, and creative director, one project at a time. about how you started, what inspires you and the kind of projects you love working on.</p>
+<h2 class="st2">What I make</h2>
+<div class="pills"><span>Music videos</span><span>Short films</span><span>Fashion edits</span><span>Brand ads</span></div>
+<h2 class="st2">Tools I use</h2>
+<div class="pills"><span>Tool one</span><span>Tool two</span><span>Tool three</span></div>
+</div>
+</div>
+</section>
+<section data-view="awards" class="pg" hidden>
+<h1 class="pt">Awards &amp; wins 🏆</h1>
+<p class="lead">Competitions, features and shout-outs I’m proud of.</p>
+<div class="aw" id="aw"></div>
+</section>
+<section class="soc" id="contact">
+<h2>Let’s be friends</h2>
+<p>Follow along for new videos, or email me about collabs and commissions.</p>
+<div class="links">
+<a href="https://instagram.com/yourname" target="_blank" rel="noopener">📸 Instagram</a>
+<a href="https://tiktok.com/@top.notch.ai.movi" target="_blank" rel="noopener">🎵 TikTok</a>
+<a href="https://youtube.com/@yourname" target="_blank" rel="noopener">▶️ YouTube</a>
+<a href="https://x.com/floozi_official" target="_blank" rel="noopener">✖️ X</a>
+<a class="mail" href="mailto:angelflomira@gmail.com">💌 angelflomira@gmail.com</a>
+</div>
+</section>
+</main>
+<footer>© Flourish Dominic . Made with sparkle.</footer>
+<div class="modal" id="m" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mbox"><div class="mtop"><h3 id="mt"></h3><button class="x" id="mx" aria-label="Close video">✕</button></div><div id="mv"></div></div></div>
+<script>
+const V=[
+{src:"ep1.mp4",s:"Lost in Winterwood",ep:"Episode 1",t:"The Unexpected Guests.",c:"Series",d:"1:21",v:"",g:"#ff1f8e,#2a0016"},
+{src:"ep2.mp4",s:"Lost in Winterwood",ep:"Episode 2",t:"Lost in Winterwood | Episode 2: Christmas has gone Missing",c:"Series",d:"1:26",v:"",g:"#ff1f8e,#2a0016"},
+{src:"blossom.mp4",t:"Blossom",c:"Short Films",d:"0:30",v:"",g:"#ff1f8e,#2a0016"},
+{src:"Bbboy.Mp4",t:"The Luxe Life",c:"Short Films",d:"03:15",v:"",g:"#ff1f8e,#2a0016"},
+{feat:true,src:"Dontpickonblue.mp4",t:"Don't Pick on Blue",c:"Short Films",d:"0:45",v:"",g:"#ff1f8e,#2a0016"},
+{src:"kingdom.mp4",t:"The Woman Who Accidently Married a Kingdom",c:"Short Films",d:"03:22",v:"",g:"#ff1f8e,#2a0016"},
+{src:"steve.mp4",t:"Gamdom",c:"Commercials",d:"01:23",v:"",g:"#ff1f8e,#2a0016"}];
+const GC="https://flourish.goatcounter.com",vp=x=>"/video/"+(x.src||x.t),counts={};
+function fill(){document.querySelectorAll("[data-vc]").forEach(s=>{const c=counts[s.dataset.vc];s.textContent=(c||"0")+(c==="1"?" view":" views")})}
+V.forEach((x,i)=>fetch(GC+"/counter/"+encodeURIComponent(vp(x))+".json").then(r=>r.ok?r.json():{count:"0"}).then(d=>{counts[i]=d.count;fill()}).catch(()=>{}));
+const cats=["All",...new Set(V.map(x=>x.c))];let cat="All";
+const $=id=>document.getElementById(id);
+$("chips").innerHTML=cats.map(c=>`<button data-c="${c}">${c}</button>`).join("");
+function draw(){const q=$("q").value.toLowerCase();
+document.querySelectorAll("#chips button").forEach(b=>b.classList.toggle("on",b.dataset.c===cat));
+const l=V.filter(x=>(cat==="All"||x.c===cat)&&x.t.toLowerCase().includes(q));
+$("grid").innerHTML=l.length?l.map(x=>`<a class="card" href="#" data-i="${V.indexOf(x)}"><div class="th" style="background:${x.img?`url('${x.img}') center/cover`:`linear-gradient(135deg,${x.g})`}">${x.src&&!x.img?`<video src="${x.src}#t=0.5" preload="metadata" muted playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>`:""}<i style="position:relative">▶</i><em>${x.d}</em></div><h3>${x.t}</h3><p>${x.c} · <span data-vc="${V.indexOf(x)}"></span></p></a>`).join(""):`<p class="empty">No videos match that search. Try another word or pick “All”.</p>`;fill()}
+$("chips").onclick=e=>{if(e.target.dataset.c){cat=e.target.dataset.c;draw()}};
+$("q").oninput=()=>{draw();if($("q").value&&location.hash!=="#videos")location.hash="videos"};
+const A=[
+{l:"https://x.com/nadou_pro/status/2104882701786583461?a=C9Mpf6Vrks7yE7vX01A&s=20",y:"2026",i:"🏆",t:"MasterPiece Award",e:"Nadou Pro | wan | AI Challenge"},
+{l:"https://x.com/OnSoloAI/status/2125982493367308677?a=wLTVef-9AR6pJ3nZ_ZE&s=20",y:"2026",i:"⭐",t:"Featured creator",e:"Onsolo | Premium Creator |No.25"},
+{y:"2025",i:"🎀",t:"Finalist, AI Film Challenge",e:"Name of the event"}];
+$("aw").innerHTML=A.map(a=>`<div class="awc"><span class="yr">${a.y}</span><div class="ic">${a.i}</div><h3>${a.t}</h3><p>${a.e}</p>${a.l?`<p><a href="${a.l}" target="_blank" rel="noopener" style="color:var(--pink);font-weight:600">View project →</a></p>`:""}</div>`).join("");
+const views=["about","awards"];
+function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:"home";
+document.querySelectorAll("[data-view]").forEach(s=>s.hidden=s.dataset.view!==v);
+document.querySelectorAll(".nl a").forEach(a=>a.classList.toggle("on",(a.getAttribute("href").slice(1)||"home")===v));
+const el=v==="home"&&h?document.getElementById(h):null;if(el)el.scrollIntoView({behavior:"smooth"});else window.scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+draw();
+const m=$("m");
+function play(i){const x=V[i];if(window.goatcounter&&goatcounter.count)goatcounter.count({path:vp(x),title:x.t});$("mt").textContent=x.t;const mv=$("mv");mv.innerHTML="";if(x.src){const v=document.createElement("video");v.src=x.src;v.controls=true;v.controlsList="nodownload";v.disablePictureInPicture=true;v.oncontextmenu=e=>e.preventDefault();v.autoplay=true;v.playsInline=true;mv.append(v)}else{mv.innerHTML='<div class="soon">This video is coming soon ✨</div>'}m.classList.add("on");$("mx").focus()}
+function shut(){m.classList.remove("on");$("mv").innerHTML=""}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-i]");if(a){e.preventDefault();play(+a.dataset.i)}});
+$("mx").onclick=shut;m.onclick=e=>{if(e.target===m)shut()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")shut()});
+</script>
+<script data-goatcounter="https://flourish.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+(function(){
+const i=Math.max(0,V.findIndex(x=>x.feat)),x=V[i],f=document.querySelector(".feat");
+const bg=x.img?`background:url('${x.img}') center/cover`:`background:linear-gradient(135deg,${x.g})`;
+const vid=x.src&&!x.img?`<video src="${x.src}#t=0.5" preload="metadata" muted playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>`:"";
+f.innerHTML=`<a class="th" href="#" data-i="${i}" style="${bg}" aria-label="Play featured video">${vid}<i style="position:relative">▶</i><em>${x.d}</em></a><div><small class="tag">⭐ Featured</small><h2>${x.ft||x.t}</h2><p>${x.desc||""}</p></div>`;
+})();
+</script>
+<script>
+(function(){
+const st=document.createElement("style");
+st.textContent=".eps{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px}.eps button{flex:none;border:2px solid var(--text);border-radius:999px;padding:6px 14px;background:var(--bg);color:var(--text);font:600 .9rem Fredoka,sans-serif;cursor:pointer}.eps button.on{background:var(--pink);color:#fff}.pl{position:absolute;left:8px;top:8px;z-index:1;background:var(--pink);color:#fff;border:2px solid var(--text);border-radius:999px;padding:2px 10px;font-size:.8rem;font-weight:600}";
+document.head.appendChild(st);
+function groups(){const seen={},out=[];
+V.forEach((x,i)=>{if(x.s){if(seen[x.s]===undefined){seen[x.s]=out.length;out.push({ix:[i]})}else out[seen[x.s]].ix.push(i)}else out.push({ix:[i]})});
+return out}
+window.fill=function(){document.querySelectorAll("[data-vc]").forEach(s=>{let t=0;s.dataset.vc.split(",").forEach(i=>{t+=parseInt(String(counts[i]||"0").replace(/,/g,""))||0});s.textContent=t+(t===1?" view":" views")})};
+window.draw=function(){
+const q=$("q").value.toLowerCase();
+document.querySelectorAll("#chips button").forEach(b=>b.classList.toggle("on",b.dataset.c===cat));
+const l=groups().filter(g=>g.ix.some(i=>{const x=V[i];return(cat==="All"||x.c===cat)&&(x.t+" "+(x.s||"")).toLowerCase().includes(q)}));
+$("grid").innerHTML=l.length?l.map(g=>{const x=V[g.ix[0]],n=g.ix.length;
+const bg=x.img?`url('${x.img}') center/cover`:`linear-gradient(135deg,${x.g})`;
+const vid=x.src&&!x.img?`<video src="${x.src}#t=0.5" preload="metadata" muted playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>`:"";
+return `<a class="card" href="#" data-i="${g.ix[0]}"><div class="th" style="background:${bg}">${vid}${n>1?`<span class="pl">▶ ${n} episodes</span>`:""}<i style="position:relative">▶</i><em>${x.d}</em></div><h3>${n>1?x.s:x.t}</h3><p>${x.c} · <span data-vc="${g.ix.join(",")}"></span></p></a>`}).join(""):`<p class="empty">No videos match that search. Try another word or pick “All”.</p>`;
+fill()};
+window.play=function(i){
+const x=V[i],list=x.s?V.map((y,j)=>j).filter(j=>V[j].s===x.s):[i];
+function go(k){const y=V[k];
+if(window.goatcounter&&goatcounter.count)goatcounter.count({path:vp(y),title:y.t});
+$("mt").textContent=y.t;const mv=$("mv");mv.innerHTML="";
+if(y.src){const v=document.createElement("video");v.src=y.src;v.controls=true;v.controlsList="nodownload";v.disablePictureInPicture=true;v.oncontextmenu=e=>e.preventDefault();v.autoplay=true;v.playsInline=true;
+v.onended=()=>{const n=list[list.indexOf(k)+1];if(n!==undefined)go(n)};mv.append(v)}
+else mv.innerHTML='<div class="soon">This video is coming soon ✨</div>';
+if(list.length>1){const e=document.createElement("div");e.className="eps";
+list.forEach((j,n)=>{const b=document.createElement("button");b.textContent=V[j].ep||"Episode "+(n+1);if(j===k)b.className="on";b.onclick=()=>go(j);e.append(b)});mv.append(e)}}
+go(i);$("m").classList.add("on");$("mx").focus()};
+window.draw();
+})();
+</script>
+</body>
+</html>
